@@ -1,0 +1,89 @@
+YOUTUBE ANALYTICS PROJECT - SQL RESULTS
+==================================================
+
+QUERY 1: TOP 10 UNIQUE VIDEOS
+   video_id                                                              title               channel_title     views
+FlsCjmMhFmw                 YouTube Rewind: The Shape of 2017 | #YouTubeRewind           YouTube Spotlight 125432237
+6ZfuNTqbHE8            Marvel Studios' Avengers: Infinity War Official Trailer        Marvel Entertainment  89930713
+u9Mv98Gr5pY                                      VENOM - Official Trailer (HD) Sony Pictures Entertainment  53822757
+QwievZ1Tx-8          Marvel Studios' Avengers: Infinity War - Official Trailer        Marvel Entertainment  45064699
+rRr1qiJRsXk          Sanju | Official Teaser | Ranbir Kapoor | Rajkumar Hirani                FoxStarHindi  44171797
+tCXGJQYZ9JA                                            Taylor Swift - Delicate             TaylorSwiftVEVO  43738208
+dfnCAmr569k                     Taylor Swift - End Game ft. Ed Sheeran, Future             TaylorSwiftVEVO  42019590
+xmU0s2QtaEY Swag Se Swagat Song | Tiger Zinda Hai | Salman Khan | Katrina Kaif                         YRF  40953758
+2Vv-BfVoq4g                        Ed Sheeran - Perfect (Official Music Video)                  Ed Sheeran  39082222
+ePO5M5DE01I    Tiger Zinda Hai | Official Trailer | Salman Khan | Katrina Kaif                         YRF  38664360
+
+QUERY 2: TOTAL VIEWS BY CATEGORY
+       category_name  total_views
+       Entertainment  13326399551
+               Music   8336504205
+    Film & Animation   3273144924
+              Comedy   2423485988
+     News & Politics   1658578208
+              Sports   1192613734
+      People & Blogs   1146217515
+       Howto & Style    674464823
+Science & Technology    435729557
+              Gaming    198350285
+           Education    132322235
+               Shows     99079954
+              Movies     31919530
+    Autos & Vehicles     26439304
+             Unknown      6473302
+      Pets & Animals      4879743
+     Travel & Events      1374342
+
+QUERY 3: TOP 10 YOUTUBE CHANNELS
+              channel_title  total_views
+                   T-Series   1748057724
+       Marvel Entertainment   1058174340
+               FoxStarHindi    982953616
+               Amit Bhadana    855533181
+              Speed Records    648890913
+        Goldmines Telefilms    592596907
+Sony Pictures Entertainment    587519233
+          Zee Music Company    556309816
+                        YRF    549492884
+               Dude Perfect    527111130
+
+QUERY 4: AVERAGE LIKES BY CATEGORY
+       category_name  average_likes
+      Pets & Animals      120844.67
+              Gaming       92729.62
+               Music       64721.54
+              Comedy       49351.26
+              Sports       44077.13
+              Movies       40975.00
+    Film & Animation       39501.51
+Science & Technology       35050.48
+       Entertainment       22231.75
+       Howto & Style        9047.58
+      People & Blogs        8400.19
+    Autos & Vehicles        7085.75
+           Education        5869.64
+               Shows        3673.32
+     News & Politics        2856.13
+     Travel & Events        2117.38
+             Unknown        2093.74
+
+QUERY 5: ENGAGEMENT RATE BY CATEGORY
+Formula: (SUM(likes) + SUM(dislikes) + SUM(comment_count)) / NULLIF(SUM(views), 0) * 100
+       category_name  engagement_rate
+      Pets & Animals             8.42
+              Comedy             6.76
+Science & Technology             6.09
+           Education             6.00
+             Unknown             3.66
+              Gaming             2.94
+       Entertainment             2.91
+               Music             2.88
+              Sports             2.68
+    Autos & Vehicles             2.25
+      People & Blogs             2.07
+    Film & Animation             2.02
+     Travel & Events             1.46
+              Movies             1.42
+       Howto & Style             1.29
+     News & Politics             1.10
+               Shows             0.80
