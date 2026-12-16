@@ -4,7 +4,7 @@
 To independently preprocess the Indian YouTube trending videos dataset and export a separate cleaned CSV for the YouTube Analytics Project.
 
 ## 2. Input files
-- `INvideos.csv.zip` (contains `INvideos.csv`)
+- `INvideos.csv`
 - `IN_category_id.json`
 
 ## 3. Dataset summary
