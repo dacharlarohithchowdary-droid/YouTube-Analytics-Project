@@ -1,128 +1,481 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YouTube Analytics Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+
 <body>
 <div class="app-shell">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="brand">
             <div class="brand-mark">▶</div>
-            <div><strong>TubeAnalytics</strong><small>DATA INSIGHTS</small></div>
+            <div>
+                <strong>TubeAnalytics</strong>
+                <small>DATA INSIGHTS</small>
+            </div>
         </div>
+
         <p class="nav-heading">WORKSPACE</p>
-        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
-        <a class="nav-link" href="#charts"><span>▥</span> Visualizations</a>
-        <a class="nav-link" href="#videos"><span>▤</span> Top videos</a>
-        <a class="nav-link" href="#categories"><span>◷</span> Categories</a>
+
+        <a class="nav-link active" href="#overview">
+            <span>▦</span> Overview
+        </a>
+
+        <a class="nav-link" href="#charts">
+            <span>▥</span> Visualizations
+        </a>
+
+        <a class="nav-link" href="#videos">
+            <span>▤</span> Top videos
+        </a>
+
+        <a class="nav-link" href="#channels">
+            <span>▣</span> Top channels
+        </a>
+
+        <a class="nav-link" href="#categories">
+            <span>◷</span> Categories
+        </a>
+
         <div class="sidebar-note">
             <span class="live-dot"></span> Database connected
             <small>SQLite · youtube_videos</small>
         </div>
-        <div class="sidebar-footer">YouTube Analytics<br><small>Foundations of Data Engineering</small></div>
+
+        <div class="sidebar-footer">
+            YouTube Analytics<br>
+            <small>Foundations of Data Engineering</small>
+        </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
+
+        <!-- HEADER -->
         <header class="topbar">
             <div>
                 <p class="eyebrow">ANALYTICS / OVERVIEW</p>
                 <h1>YouTube Analytics Dashboard</h1>
-                <p class="subheading">Explore trending video performance, categories and audience engagement.</p>
+                <p class="subheading">
+                    Explore trending video performance, categories
+                    and audience engagement.
+                </p>
             </div>
-            <div class="dataset-pill"><span class="live-dot"></span> Live from SQLite</div>
+
+            <div class="dataset-pill">
+                <span class="live-dot"></span>
+                Live from SQLite
+            </div>
         </header>
 
+        <!-- KPI CARDS -->
         <section id="overview" class="stats-grid">
+
             <article class="stat-card">
-                <div class="stat-top"><span>Total unique videos</span><span class="stat-icon red">▶</span></div>
-                <div class="stat-value">{{ "{:,}".format(stats.total_videos or 0) }}</div>
-                <div class="stat-foot">Distinct video IDs in dataset</div>
+                <div class="stat-top">
+                    <span>Total unique videos</span>
+                    <span class="stat-icon red">▶</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ "{:,}".format(stats.total_videos or 0) }}
+                </div>
+
+                <div class="stat-foot">
+                    Distinct video IDs in dataset
+                </div>
             </article>
+
             <article class="stat-card">
-                <div class="stat-top"><span>Views in records</span><span class="stat-icon blue">◉</span></div>
-                <div class="stat-value">{{ "{:,.0f}".format(stats.total_views_in_records or 0) }}</div>
-                <div class="stat-foot">Sum of stored trending-record views</div>
+                <div class="stat-top">
+                    <span>Views in records</span>
+                    <span class="stat-icon blue">◉</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ "{:,.0f}".format(stats.total_views_in_records or 0) }}
+                </div>
+
+                <div class="stat-foot">
+                    Sum of stored trending-record views
+                </div>
             </article>
+
             <article class="stat-card">
-                <div class="stat-top"><span>Likes in records</span><span class="stat-icon purple">♥</span></div>
-                <div class="stat-value">{{ "{:,.0f}".format(stats.total_likes_in_records or 0) }}</div>
-                <div class="stat-foot">Sum of stored trending-record likes</div>
+                <div class="stat-top">
+                    <span>Likes in records</span>
+                    <span class="stat-icon purple">♥</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ "{:,.0f}".format(stats.total_likes_in_records or 0) }}
+                </div>
+
+                <div class="stat-foot">
+                    Sum of stored trending-record likes
+                </div>
             </article>
+
             <article class="stat-card">
-                <div class="stat-top"><span>Channels</span><span class="stat-icon green">◎</span></div>
-                <div class="stat-value">{{ "{:,}".format(stats.total_channels or 0) }}</div>
-                <div class="stat-foot">Distinct channel names</div>
+                <div class="stat-top">
+                    <span>Channels</span>
+                    <span class="stat-icon green">◎</span>
+                </div>
+
+                <div class="stat-value">
+                    {{ "{:,}".format(stats.total_channels or 0) }}
+                </div>
+
+                <div class="stat-foot">
+                    Distinct channel names
+                </div>
             </article>
+
         </section>
 
+        <!-- VISUALIZATIONS -->
         <section id="charts" class="charts-grid">
+
+            <!-- AVERAGE VIEWS -->
             <article class="panel wide-panel">
                 <div class="panel-heading">
-                    <div><h2>Average views by category</h2><p>Average recorded views for each category</p></div>
+                    <div>
+                        <h2>Average views by category</h2>
+                        <p>Average recorded views for each category</p>
+                    </div>
                     <span class="panel-tag">CATEGORY ANALYSIS</span>
                 </div>
-                <div class="chart-wrap"><canvas id="categoryViewsChart"></canvas></div>
-            </article>
-            <article id="categories" class="panel">
-                <div class="panel-heading">
-                    <div><h2>Video distribution</h2><p>Unique videos by category</p></div>
+
+                <div class="chart-wrap">
+                    <canvas id="categoryViewsChart"></canvas>
                 </div>
-                <div class="chart-wrap doughnut-wrap"><canvas id="categoryCountChart"></canvas></div>
             </article>
+
+            <!-- CATEGORY DISTRIBUTION -->
             <article class="panel">
                 <div class="panel-heading">
-                    <div><h2>Views vs likes</h2><p>Engagement across sampled videos</p></div>
+                    <div>
+                        <h2>Video distribution</h2>
+                        <p>Unique videos by category</p>
+                    </div>
                 </div>
-                <div class="chart-wrap"><canvas id="engagementChart"></canvas></div>
+
+                <div class="chart-wrap doughnut-wrap">
+                    <canvas id="categoryCountChart"></canvas>
+                </div>
             </article>
+
+            <!-- TOTAL VIEWS BY CATEGORY -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Total views by category</h2>
+                        <p>Member 3 SQL Query 2</p>
+                    </div>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="totalViewsChart"></canvas>
+                </div>
+            </article>
+
+            <!-- AVERAGE LIKES -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Average likes by category</h2>
+                        <p>Member 3 SQL Query 4</p>
+                    </div>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="averageLikesChart"></canvas>
+                </div>
+            </article>
+
+            <!-- ENGAGEMENT RATE -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Engagement rate by category</h2>
+                        <p>Likes, dislikes and comments relative to views</p>
+                    </div>
+                    <span class="panel-tag">ENGAGEMENT</span>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="engagementRateChart"></canvas>
+                </div>
+            </article>
+
+            <!-- VIEWS VS LIKES -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Views vs likes</h2>
+                        <p>Engagement across sampled videos</p>
+                    </div>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="engagementChart"></canvas>
+                </div>
+            </article>
+
         </section>
 
+        <!-- TOP VIDEOS TABLE -->
         <section id="videos" class="panel table-panel">
+
             <div class="panel-heading">
-                <div><h2>Top 10 most-viewed videos</h2><p>Each video is counted once using its maximum recorded views</p></div>
-                <span class="panel-tag">TOP PERFORMERS</span>
+                <div>
+                    <h2>Top 10 most-viewed videos</h2>
+                    <p>Each video is counted once using its maximum recorded views</p>
+                </div>
+
+                <span class="panel-tag">QUERY 1</span>
             </div>
+
             <div class="table-scroll">
                 <table>
-                    <thead><tr><th>#</th><th>Video title</th><th>Channel</th><th>Views</th><th>Likes</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Video title</th>
+                            <th>Channel</th>
+                            <th>Views</th>
+                            <th>Likes</th>
+                        </tr>
+                    </thead>
+
                     <tbody>
                     {% for video in top_videos %}
                         <tr>
                             <td class="rank">{{ loop.index }}</td>
                             <td class="video-title">{{ video.title }}</td>
                             <td>{{ video.channel_title }}</td>
-                            <td class="number">{{ "{:,.0f}".format(video.views or 0) }}</td>
-                            <td class="number">{{ "{:,.0f}".format(video.likes or 0) }}</td>
+                            <td class="number">
+                                {{ "{:,.0f}".format(video.views or 0) }}
+                            </td>
+                            <td class="number">
+                                {{ "{:,.0f}".format(video.likes or 0) }}
+                            </td>
                         </tr>
                     {% else %}
-                        <tr><td colspan="5">No video records were found.</td></tr>
+                        <tr>
+                            <td colspan="5">No video records found.</td>
+                        </tr>
                     {% endfor %}
                     </tbody>
                 </table>
             </div>
+
         </section>
-        <footer>YouTube Analytics Mini Project · Data loaded from your cleaned SQLite database</footer>
+
+        <!-- TOP CHANNELS TABLE -->
+        <section id="channels" class="panel table-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Top 10 YouTube channels</h2>
+                    <p>Channels ranked by total recorded views</p>
+                </div>
+
+                <span class="panel-tag">QUERY 3</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Channel name</th>
+                            <th>Total views</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for channel in top_channels %}
+                        <tr>
+                            <td class="rank">{{ loop.index }}</td>
+                            <td class="video-title">
+                                {{ channel.channel_title }}
+                            </td>
+                            <td class="number">
+                                {{ "{:,.0f}".format(channel.total_views or 0) }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="3">No channel records found.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- CATEGORY ENGAGEMENT TABLE -->
+        <section id="categories" class="panel table-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Category engagement analysis</h2>
+                    <p>Average likes and engagement rate for each category</p>
+                </div>
+
+                <span class="panel-tag">QUERY 4 & 5</span>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Category</th>
+                            <th>Average likes</th>
+                            <th>Engagement rate</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for item in average_likes %}
+                        {% set engagement_item =
+                            engagement_by_category
+                            | selectattr('category_name', 'equalto', item.category_name)
+                            | first %}
+
+                        <tr>
+                            <td class="rank">{{ loop.index }}</td>
+
+                            <td class="video-title">
+                                {{ item.category_name or 'Unknown' }}
+                            </td>
+
+                            <td class="number">
+                                {{ "{:,.2f}".format(item.average_likes or 0) }}
+                            </td>
+
+                            <td class="number">
+                                {{ "{:.2f}%".format(engagement_item.engagement_rate or 0)
+                                   if engagement_item else "0.00%" }}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4">No category records found.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            YouTube Analytics Mini Project · Data loaded from SQLite database
+        </footer>
+
     </main>
 </div>
 
+<!-- CHART DATA FROM FLASK -->
 <script>
-const categoryNames = {{ category_views | map(attribute='category_name') | list | tojson }};
-const categoryAverages = {{ category_views | map(attribute='average_views') | list | tojson }};
-const countNames = {{ category_counts | map(attribute='category_name') | list | tojson }};
-const countValues = {{ category_counts | map(attribute='total_videos') | list | tojson }};
+
+// Category names: replace NULL values with Unknown
+
+const categoryNames =
+    {{ category_views | map(attribute='category_name') | list | tojson }}
+    .map(name => name || "Unknown");
+
+const categoryAverages =
+    {{ category_views | map(attribute='average_views') | list | tojson }};
+
+const countNames =
+    {{ category_counts | map(attribute='category_name') | list | tojson }}
+    .map(name => name || "Unknown");
+
+const countValues =
+    {{ category_counts | map(attribute='total_videos') | list | tojson }};
+
+const totalViewNames =
+    {{ category_total_views | map(attribute='category_name') | list | tojson }}
+    .map(name => name || "Unknown");
+
+const totalViewValues =
+    {{ category_total_views | map(attribute='total_views') | list | tojson }};
+
+const likeNames =
+    {{ average_likes | map(attribute='category_name') | list | tojson }}
+    .map(name => name || "Unknown");
+
+const likeValues =
+    {{ average_likes | map(attribute='average_likes') | list | tojson }};
+
+const rateNames =
+    {{ engagement_by_category | map(attribute='category_name') | list | tojson }}
+    .map(name => name || "Unknown");
+
+const rateValues =
+    {{ engagement_by_category | map(attribute='engagement_rate') | list | tojson }};
+
 const engagementData = {{ engagement | tojson }};
 
 Chart.defaults.font.family = "'Segoe UI', Arial, sans-serif";
 Chart.defaults.color = "#718096";
 
+// COMMON BAR CHART SETTINGS
+
+const commonBarOptions = {
+    indexAxis: "y",
+    responsive: true,
+    maintainAspectRatio: false,
+
+    plugins: {
+        legend: {
+            display: false
+        }
+    },
+
+    scales: {
+        x: {
+            grid: {
+                color: "#edf1f7"
+            },
+            ticks: {
+                callback: value => Number(value).toLocaleString()
+            }
+        },
+
+        y: {
+            grid: {
+                display: false
+            }
+        }
+    }
+};
+
+// 1. AVERAGE VIEWS BY CATEGORY
+
 new Chart(document.getElementById("categoryViewsChart"), {
     type: "bar",
+
     data: {
         labels: categoryNames,
+
         datasets: [{
             label: "Average views",
             data: categoryAverages,
@@ -131,60 +484,187 @@ new Chart(document.getElementById("categoryViewsChart"), {
             maxBarThickness: 27
         }]
     },
-    options: {
-        indexAxis: "y",
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-            x: { grid: { color: "#edf1f7" }, ticks: { callback: value => Number(value).toLocaleString() } },
-            y: { grid: { display: false } }
-        }
-    }
+
+    options: commonBarOptions
 });
+
+// 2. VIDEO DISTRIBUTION
 
 new Chart(document.getElementById("categoryCountChart"), {
     type: "doughnut",
+
     data: {
         labels: countNames,
+
         datasets: [{
             data: countValues,
-            backgroundColor: ["#3978e8","#ef5362","#8b6ce8","#22a78a","#f2ad4b",
-                              "#53a7c9","#e47ca8","#6c819e","#9ab45c","#b18b72",
-                              "#7b83d5","#d18d45","#65a6a0","#a17bb7","#8c9aa9"],
+
+            backgroundColor: [
+                "#3978e8", "#ef5362", "#8b6ce8",
+                "#22a78a", "#f2ad4b", "#53a7c9",
+                "#e47ca8", "#6c819e", "#9ab45c",
+                "#b18b72", "#7b83d5", "#d18d45",
+                "#65a6a0", "#a17bb7", "#8c9aa9",
+                "#ed354b", "#4d91b8"
+            ],
+
             borderWidth: 3,
             borderColor: "#ffffff"
         }]
     },
+
     options: {
         responsive: true,
         maintainAspectRatio: false,
         cutout: "67%",
-        plugins: { legend: { position: "bottom", labels: { usePointStyle: true, padding: 13 } } }
+
+        plugins: {
+            legend: {
+                position: "bottom",
+
+                labels: {
+                    usePointStyle: true,
+                    padding: 13
+                }
+            }
+        }
     }
 });
 
+// 3. TOTAL VIEWS BY CATEGORY
+
+new Chart(document.getElementById("totalViewsChart"), {
+    type: "bar",
+
+    data: {
+        labels: totalViewNames,
+
+        datasets: [{
+            label: "Total views",
+            data: totalViewValues,
+            backgroundColor: "#22a78a",
+            borderRadius: 7
+        }]
+    },
+
+    options: commonBarOptions
+});
+
+// 4. AVERAGE LIKES BY CATEGORY
+
+new Chart(document.getElementById("averageLikesChart"), {
+    type: "bar",
+
+    data: {
+        labels: likeNames,
+
+        datasets: [{
+            label: "Average likes",
+            data: likeValues,
+            backgroundColor: "#8b6ce8",
+            borderRadius: 7
+        }]
+    },
+
+    options: commonBarOptions
+});
+
+// 5. ENGAGEMENT RATE BY CATEGORY
+
+new Chart(document.getElementById("engagementRateChart"), {
+    type: "bar",
+
+    data: {
+        labels: rateNames,
+
+        datasets: [{
+            label: "Engagement rate (%)",
+            data: rateValues,
+            backgroundColor: "#ed354b",
+            borderRadius: 7
+        }]
+    },
+
+    options: {
+        ...commonBarOptions,
+
+        scales: {
+            ...commonBarOptions.scales,
+
+            x: {
+                ...commonBarOptions.scales.x,
+
+                ticks: {
+                    callback: value => value + "%"
+                }
+            }
+        }
+    }
+});
+
+// 6. VIEWS VS LIKES
+
 new Chart(document.getElementById("engagementChart"), {
     type: "scatter",
+
     data: {
         datasets: [{
             label: "Videos",
-            data: engagementData.map(v => ({x: v.views, y: v.likes})),
+
+            data: engagementData
+                .filter(v => v.views > 0 && v.likes > 0)
+                .map(v => ({
+                    x: v.views,
+                    y: v.likes
+                })),
+
             backgroundColor: "rgba(57,120,232,0.48)",
             pointRadius: 4,
             pointHoverRadius: 6
         }]
     },
+
     options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+
         scales: {
-            x: { type: "logarithmic", title: { display: true, text: "Views (log scale)" }, grid: { color: "#edf1f7" } },
-            y: { type: "logarithmic", title: { display: true, text: "Likes (log scale)" }, grid: { color: "#edf1f7" } }
+            x: {
+                type: "logarithmic",
+
+                title: {
+                    display: true,
+                    text: "Views (log scale)"
+                },
+
+                grid: {
+                    color: "#edf1f7"
+                }
+            },
+
+            y: {
+                type: "logarithmic",
+
+                title: {
+                    display: true,
+                    text: "Likes (log scale)"
+                },
+
+                grid: {
+                    color: "#edf1f7"
+                }
+            }
         }
     }
 });
+
 </script>
+
 </body>
 </html>
